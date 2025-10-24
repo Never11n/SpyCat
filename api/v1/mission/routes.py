@@ -6,7 +6,7 @@ from core.schemas.mission_schemas import MissionCreate, MissionResponse
 
 from core.db.connection import get_db
 
-router = APIRouter(prefix="/missions", tags=["missions"])
+router = APIRouter(prefix="api/v1/mission", tags=["missions"])
 
 @router.get("/", response_model=list[MissionResponse])
 def list_missions(db: Session = Depends(get_db)):
