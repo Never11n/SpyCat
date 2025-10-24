@@ -12,7 +12,7 @@ class CatAPIService:
 
     def is_breed_exists(self, name: str) -> bool:
         request = requests.get(f'{self.base_url}/breeds/search?q={name}')
-        return request.status_code == 200
+        return len(request.json()) >= 1
 
 def create_cat_api_service() -> CatAPIService:
     base_url = os.getenv('CAT_API_BASE_URL')

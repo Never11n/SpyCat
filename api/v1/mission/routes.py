@@ -42,7 +42,7 @@ def assign_cat(mission_id: int, cat_id: int, db: Session = Depends(get_db)):
     repo = MissionRepository(db)
     mission = repo.assign_cat(mission_id, cat_id)
     if not mission:
-        raise HTTPException(404, "Mission not found")
+        raise HTTPException(400, "Mission not found or cat has exceed maximum of missions")
     return mission
 
 @router.patch("/targets/{target_id}")

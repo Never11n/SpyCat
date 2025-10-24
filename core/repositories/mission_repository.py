@@ -2,7 +2,8 @@ from typing import List
 
 from sqlalchemy.orm import Session
 
-from core.db.models import Mission, Target
+from core.db.models import Mission, Target, Cat
+from core.repositories import CatRepository
 from core.schemas.mission_schemas import MissionCreate
 from core.repositories.base import AbstractRepository
 from core.utils import handle_sqlalchemy_errors
@@ -71,8 +72,17 @@ class MissionRepository(AbstractRepository):
     @handle_sqlalchemy_errors
     def assign_cat(self, mission_id: int, cat_id: int) -> Mission | None:
         mission = self.get_by_id(mission_id)
+
+        if mission.cat_id == cat_id:
+            return mission
         if not mission:
             return None
+
+        cat_repo = CatRepository(self.db)
+        cat: Cat = cat_repo.get_by_id(cat_id)
+        if len(cat.missions) == 3:
+            return None
+
         mission.cat_id = cat_id
         self.db.commit()
         self.db.refresh(mission)
